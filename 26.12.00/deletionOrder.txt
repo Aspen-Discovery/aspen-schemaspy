@@ -256,6 +256,7 @@ gale_usage
 gale_settings
 gale_product_codes
 format_map_values
+firebase_settings
 file_uploads
 failed_logins_by_ip_address
 external_request_settings

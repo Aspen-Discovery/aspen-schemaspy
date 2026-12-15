@@ -579,16 +579,8 @@
          <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="themeId" nullable="false" remarks="" size="10" type="INT" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="manifestID" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
          <column autoUpdated="false" defaultValue="'/'" digits="0" id="6" name="startURL" nullable="true" remarks="" size="50" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="slug" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="sha256CertFingerprint" nullable="false" remarks="" size="200" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="firebaseAPIKey" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="firebaseAuthDomain" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="firebaseProjectID" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="firebaseStorageBucket" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="13" name="firebaseMessagingSenderID" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="14" name="firebaseAppID" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="15" name="vapidKey" nullable="false" remarks="" size="100" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="16" name="serviceAccount" nullable="false" remarks="" size="5000" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="sha256CertFingerprint" nullable="false" remarks="" size="200" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="''" digits="0" id="8" name="icon" nullable="true" remarks="" size="100" type="VARCHAR" typeCode="12"/>
          <primaryKey column="id" sequenceNumberInPK="1"/>
          <index name="aspen_pwa_settings_s_pk" unique="true">
             <column ascending="true" name="id"/>
@@ -2120,7 +2112,7 @@
             <column ascending="true" name="id"/>
          </index>
       </table>
-      <table catalog="aspen" name="db_update" numRows="2393" remarks="" type="TABLE">
+      <table catalog="aspen" name="db_update" numRows="2396" remarks="" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="update_key" nullable="false" remarks="" size="100" type="VARCHAR" typeCode="12"/>
          <column autoUpdated="false" defaultValue="current_timestamp()" digits="0" id="1" name="date_run" nullable="false" remarks="" size="19" type="TIMESTAMP" typeCode="93"/>
          <primaryKey column="update_key" sequenceNumberInPK="1"/>
@@ -3002,6 +2994,25 @@
          </index>
          <index name="type" unique="false">
             <column ascending="true" name="type"/>
+         </index>
+      </table>
+      <table catalog="aspen" name="firebase_settings" numRows="0" remarks="" type="TABLE">
+         <column autoUpdated="true" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="10" type="INT" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="name" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="firebaseAPIKey" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="firebaseAuthDomain" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="firebaseProjectID" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="firebaseStorageBucket" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="firebaseMessagingSenderID" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="firebaseAppID" nullable="false" remarks="" size="50" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="vapidKey" nullable="false" remarks="" size="100" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="NULL" digits="0" id="9" name="serviceAccount" nullable="true" remarks="" size="65535" type="TEXT" typeCode="-1"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="firebase_settings_s_pk" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="PRIMARY" unique="true">
+            <column ascending="true" name="id"/>
          </index>
       </table>
       <table catalog="aspen" name="format_map_values" numRows="0" remarks="" type="TABLE">
@@ -5266,34 +5277,35 @@
          <column autoUpdated="false" defaultValue="1" digits="0" id="339" name="showShareOnPinterest" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
          <column autoUpdated="false" defaultValue="1" digits="0" id="340" name="showShareOnLink" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
          <column autoUpdated="false" defaultValue="-1" digits="0" id="341" name="AspenPWASettingId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
-         <column autoUpdated="false" defaultValue="-1" digits="0" id="342" name="pay360SettingId" nullable="false" remarks="" size="10" type="INT" typeCode="4"/>
-         <column autoUpdated="false" defaultValue="-1" digits="0" id="343" name="galeSettingsId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
-         <column autoUpdated="false" defaultValue="1" digits="0" id="344" name="displayExploreMoreBarInGale" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="345" name="allowEventRegistration" nullable="false" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="346" name="holdPromptForEditions" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="347" name="enableThirdPartySMSNotifications" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="348" name="enableSearchInterpreter" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="349" name="aspenEventsToInclude" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="350" name="hidePickupLocationPrompt" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="1" digits="0" id="351" name="allowChangingPickupLocationForUnavailableHolds" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="1" digits="0" id="352" name="showWebsiteSearch" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
-         <column autoUpdated="false" defaultValue="-1" digits="0" id="353" name="messageBeeSettingId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
-         <column autoUpdated="false" defaultValue="-1" digits="0" id="354" name="loralSettingId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
-         <column autoUpdated="false" defaultValue="-1" digits="0" id="355" name="bdsSettingId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="356" name="hideSoftDeleteListUI" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="357" name="displayCallNumberInCheckoutHistory" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="358" name="displayVolumeInCheckoutHistory" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="1" digits="0" id="359" name="showHoldsReadyForPickupSection" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
-         <column autoUpdated="false" defaultValue="'t'" digits="0" id="360" name="phoneField" nullable="true" remarks="" size="1" type="CHAR" typeCode="1"/>
-         <column autoUpdated="false" defaultValue="'p'" digits="0" id="361" name="workPhoneField" nullable="true" remarks="" size="1" type="CHAR" typeCode="1"/>
-         <column autoUpdated="false" defaultValue="1" digits="0" id="362" name="showCancelledHolds" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="2" digits="0" id="363" name="sierraAddressLineForCityState" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="1" digits="0" id="364" name="sierraZipOnSameLineAsCityState" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="-1" digits="0" id="365" name="lidaHomeScreenLinkGroupId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
-         <column autoUpdated="false" defaultValue="''" digits="0" id="366" name="locationsToExcludeAvailabilityFor" nullable="false" remarks="" size="255" type="VARCHAR" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="1" digits="0" id="367" name="includeRemoteCheckoutsInMaxLocalIllRequests" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="368" name="eventsDefaultCalendarView" nullable="false" remarks="" size="3" type="TINYINT" typeCode="-7"/>
-         <column autoUpdated="false" defaultValue="0" digits="0" id="369" name="allowHoldsToBeGrouped" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="-1" digits="0" id="342" name="firebaseSettingId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="-1" digits="0" id="343" name="pay360SettingId" nullable="false" remarks="" size="10" type="INT" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="-1" digits="0" id="344" name="galeSettingsId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="345" name="displayExploreMoreBarInGale" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="346" name="allowEventRegistration" nullable="false" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="347" name="holdPromptForEditions" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="348" name="enableThirdPartySMSNotifications" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="349" name="enableSearchInterpreter" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="350" name="aspenEventsToInclude" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="351" name="hidePickupLocationPrompt" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="352" name="allowChangingPickupLocationForUnavailableHolds" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="353" name="showWebsiteSearch" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
+         <column autoUpdated="false" defaultValue="-1" digits="0" id="354" name="messageBeeSettingId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="-1" digits="0" id="355" name="loralSettingId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="-1" digits="0" id="356" name="bdsSettingId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="357" name="hideSoftDeleteListUI" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="358" name="displayCallNumberInCheckoutHistory" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="359" name="displayVolumeInCheckoutHistory" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="360" name="showHoldsReadyForPickupSection" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-6"/>
+         <column autoUpdated="false" defaultValue="'t'" digits="0" id="361" name="phoneField" nullable="true" remarks="" size="1" type="CHAR" typeCode="1"/>
+         <column autoUpdated="false" defaultValue="'p'" digits="0" id="362" name="workPhoneField" nullable="true" remarks="" size="1" type="CHAR" typeCode="1"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="363" name="showCancelledHolds" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="2" digits="0" id="364" name="sierraAddressLineForCityState" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="365" name="sierraZipOnSameLineAsCityState" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="-1" digits="0" id="366" name="lidaHomeScreenLinkGroupId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="''" digits="0" id="367" name="locationsToExcludeAvailabilityFor" nullable="false" remarks="" size="255" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="368" name="includeRemoteCheckoutsInMaxLocalIllRequests" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="369" name="eventsDefaultCalendarView" nullable="false" remarks="" size="3" type="TINYINT" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="370" name="allowHoldsToBeGrouped" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
          <primaryKey column="libraryId" sequenceNumberInPK="1"/>
          <index name="library_s_pk" unique="true">
             <column ascending="true" name="libraryId"/>
@@ -7889,7 +7901,7 @@
             <column ascending="true" name="id"/>
          </index>
       </table>
-      <table catalog="aspen" name="permissions" numRows="268" remarks="" type="TABLE">
+      <table catalog="aspen" name="permissions" numRows="269" remarks="" type="TABLE">
          <column autoUpdated="true" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="10" type="INT" typeCode="4">
             <child catalog="aspen" column="permissionId" foreignKey="fk_permission_group_permission" implied="false" onDeleteCascade="true" table="permission_group_permissions"/>
          </column>
@@ -11229,6 +11241,7 @@
          <column autoUpdated="false" defaultValue="0" digits="0" id="6" name="notifyAccount" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
          <column autoUpdated="false" defaultValue="1" digits="0" id="7" name="onboardAppNotifications" nullable="true" remarks="" size="3" type="TINYINT" typeCode="-7"/>
          <column autoUpdated="false" defaultValue="'expo'" digits="0" id="8" name="tokenType" nullable="true" remarks="" size="16" type="VARCHAR" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="-1" digits="0" id="9" name="firebaseSettingId" nullable="true" remarks="" size="10" type="INT" typeCode="4"/>
          <primaryKey column="id" sequenceNumberInPK="1"/>
          <index name="user_notification_tokens_s_pk" unique="true">
             <column ascending="true" name="id"/>

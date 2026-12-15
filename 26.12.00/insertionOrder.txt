@@ -269,6 +269,7 @@ external_request_log
 external_request_settings
 failed_logins_by_ip_address
 file_uploads
+firebase_settings
 format_map_values
 gale_product_codes
 gale_settings
